@@ -58,7 +58,7 @@ class ServerTests(ServerTestEnvironment):
             new_lines[i] = line.replace('"', '')
             new_config = "\n".join(new_lines)
 
-            line_contains_IP = re.search('^\s*(site|arbitrator)=.*[0-9]\.', line)
+            line_contains_IP = re.search(r'^\s*(site|arbitrator)=.*[0-9]\.', line)
             if line_contains_IP:
                 # IP addresses need to be surrounded by quotes,
                 # so stripping them should cause it to fail
