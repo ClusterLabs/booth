@@ -570,7 +570,7 @@ read_config(struct booth_config **conf, const char *path, int type)
 	FILE *fp;
 	char *s, *key, *val, *end_of_key;
 	const char *error;
-	char *cp, *cp2;
+	const char *cp, *cp2;
 	int i;
 	int lineno = 0;
 	int got_transport = 0;
@@ -918,7 +918,7 @@ no_value:
 	/* Default: make config name match config filename. */
 	if (!(*conf)->name[0]) {
 		cp = strrchr(path, '/');
-		cp = cp ? cp+1 : (char *)path;
+		cp = cp ? cp+1 : path;
 		cp2 = strrchr(cp, '.');
 		if (!cp2)
 			cp2 = cp + strlen(cp);
